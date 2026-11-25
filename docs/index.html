@@ -7,16 +7,21 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/mountable@0.75.0/build/stlite.css" />
 </head>
 <body>
-  <div id="root">Loading the model (first visit downloads the Python runtime, ~20-40 MB)...</div>
+  <div id="root">Loading the model (first visit downloads the Python runtime, ~20-40 MB)... / 모형을 불러오는 중입니다 (첫 방문 시 Python 런타임 약 20-40 MB를 내려받습니다)...</div>
   <script src="https://cdn.jsdelivr.net/npm/@stlite/mountable@0.75.0/build/stlite.js"></script>
   <script>
     stlite.mount({
       requirements: ["numpy", "pandas", "plotly"],
       entrypoint: "app.py",
+      // Switching language sets every widget's value again (see app.py); that is
+      // intended, so the duplication warning it would trigger is switched off.
+      streamlitConfig: { "global.disableWidgetStateDuplicationWarning": true },
       files: {
-        "app.py": { url: "./app.py?v=8e350cd0d6" },
-        "appendix.py": { url: "./appendix.py?v=61966a979f" },
-        "fiscal_model.py": { url: "./fiscal_model.py?v=386926b9d8" },
+        "app.py": { url: "./app.py?v=808b07fbf7" },
+        "appendix.py": { url: "./appendix.py?v=26089b694c" },
+        "appendix_ko.py": { url: "./appendix_ko.py?v=7526053c16" },
+        "i18n.py": { url: "./i18n.py?v=bbbba45365" },
+        "fiscal_model.py": { url: "./fiscal_model.py?v=ce62405e15" },
         "kgu_emblem.png": { url: "./kgu_emblem.png?v=8681fa8d8b" }
       },
     }, document.getElementById("root"));

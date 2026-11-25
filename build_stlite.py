@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "docs"
-FILES = ["app.py", "appendix.py", "fiscal_model.py", "kgu_emblem.png"]
+FILES = ["app.py", "appendix.py", "appendix_ko.py", "i18n.py", "fiscal_model.py", "kgu_emblem.png"]
 STLITE = "0.75.0"
 
 HTML = """<!doctype html>
@@ -27,12 +27,15 @@ HTML = """<!doctype html>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/mountable@{v}/build/stlite.css" />
 </head>
 <body>
-  <div id="root">Loading the model (first visit downloads the Python runtime, ~20-40 MB)...</div>
+  <div id="root">Loading the model (first visit downloads the Python runtime, ~20-40 MB)... / 모형을 불러오는 중입니다 (첫 방문 시 Python 런타임 약 20-40 MB를 내려받습니다)...</div>
   <script src="https://cdn.jsdelivr.net/npm/@stlite/mountable@{v}/build/stlite.js"></script>
   <script>
     stlite.mount({{
       requirements: ["numpy", "pandas", "plotly"],
       entrypoint: "app.py",
+      // Switching language sets every widget's value again (see app.py); that is
+      // intended, so the duplication warning it would trigger is switched off.
+      streamlitConfig: {{ "global.disableWidgetStateDuplicationWarning": true }},
       files: {{
 {files}
       }},

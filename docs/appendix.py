@@ -7,6 +7,9 @@ at the bottom of the main page opens in a separate browser window.
 
 import streamlit as st
 
+import appendix_ko
+from i18n import lang
+
 
 def render():
     # Any equation still wider than a narrow window scrolls inside its box. The
@@ -19,6 +22,9 @@ def render():
         "</style>",
         unsafe_allow_html=True,
     )
+    if lang() == "ko":
+        appendix_ko.render()
+        return
     st.title("Appendix: The model, agent by agent")
     st.markdown(
         """
