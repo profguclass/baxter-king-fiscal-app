@@ -34,7 +34,7 @@ from fiscal_model import (
 )
 
 init_lang()
-st.set_page_config(page_title=L("Fiscal Policy PBL Simulator I", "재정정책 PBL 시뮬레이션 1"),
+st.set_page_config(page_title=L("Fiscal Policy PBL Simulator I", "재정정책 시뮬레이션 PBL 1"),
                     page_icon="\U0001F3DB️", layout="wide")
 
 # The Appendix window (opened by the button at the bottom of the page) runs this
@@ -898,7 +898,7 @@ except RuntimeError as exc:  # raised by _solve_saddle_path only
     except Exception as exc2:  # noqa: BLE001 -- steady state itself is infeasible
         error = str(exc2)
 
-st.title(L("Fiscal Policy PBL Simulator I", "재정정책 PBL 시뮬레이션 1"))
+st.title(L("Fiscal Policy PBL Simulator I", "재정정책 시뮬레이션 PBL 1"))
 st.caption(L("Public Economics · Prof. Dr. Gyun Cheol Gu", "공공경제학 · 구균철 교수"))
 
 if error:
